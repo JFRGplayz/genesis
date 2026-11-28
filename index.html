@@ -6,14 +6,38 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Three.js Game</title>
+    <title>GENESIS</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <script type="module" src="main.js"></script>
+    <div id="overlay">
+        <div class="menu">
+            <h1>GENESIS</h1>
+            <p>THE FRONTIER AWAITS</p>
+
+            <button id="start">ENTER WORLD</button>
+
+            <div class="controls">
+                WASD - MOVE<br>
+                MOUSE - LOOK<br>
+                SPACE - JUMP<br>
+                SHIFT - SPRINT<br>
+                ESC - PAUSE
+            </div>
+        </div>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="objective">
+        <span>EXPLORATION</span>
+        <p>Explore the wilderness</p>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
 
 </body>
 </html>
