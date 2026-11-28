@@ -1,5 +1,114 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     overflow: hidden;
     background: #111;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+canvas {
+    display: block;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(5, 12, 9, 0.82);
+
+    z-index: 10;
+}
+
+.menu {
+    text-align: center;
+}
+
+.menu h1 {
+    font-size: 64px;
+    letter-spacing: 14px;
+    margin-bottom: 5px;
+}
+
+.menu p {
+    color: #a8c9a0;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+#start {
+    margin-top: 35px;
+    padding: 15px 45px;
+
+    background: #547b46;
+    color: white;
+
+    border: 1px solid #9ab58b;
+
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+}
+
+#start:hover {
+    background: #709d5e;
+}
+
+.controls {
+    margin-top: 35px;
+    line-height: 2;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+#crosshair {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: white;
+    font-size: 22px;
+
+    pointer-events: none;
+    display: none;
+}
+
+#objective {
+    position: fixed;
+    left: 30px;
+    top: 30px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    pointer-events: none;
+}
+
+#objective span {
+    color: #a9c78d;
+}
+
+#objective p {
+    font-size: 14px;
+    letter-spacing: 0;
+    color: white;
+}
+
+body.playing #overlay {
+    display: none;
+}
+
+body.playing #crosshair {
+    display: block;
 }
