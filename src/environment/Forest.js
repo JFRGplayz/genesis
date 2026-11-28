@@ -95,6 +95,8 @@ export function createForest(scene) {
     // SECTION 04: GENERATE TREES
     // ======================================
 
+    let instance = 0;
+
     for (let i = 0; i < count; i++) {
 
         const x = (random() - 0.5) * 270;
@@ -133,7 +135,7 @@ export function createForest(scene) {
 
         dummy.updateMatrix();
 
-        trunks.setMatrixAt(i, dummy.matrix);
+        trunks.setMatrixAt(instance, dummy.matrix);
 
 
         // Tree foliage
@@ -158,7 +160,7 @@ export function createForest(scene) {
 
         dummy.updateMatrix();
 
-        leaves.setMatrixAt(i, dummy.matrix);
+        leaves.setMatrixAt(instance, dummy.matrix);
 
 
         // Slight variation in foliage colours
@@ -169,8 +171,7 @@ export function createForest(scene) {
             0.25 + random() * 0.12
         );
 
-        leaves.setColorAt(i, color);
-
+        leaves.setColorAt(instance, color);
 
         // Collision information
 
@@ -180,11 +181,13 @@ export function createForest(scene) {
             radius: scale * 0.9
         });
 
+        instance++;
+        
     }
 
 
-    trunks.count = trees.length;
-    leaves.count = trees.length;
+    trunks.count = instance;
+    leaves.count = instance;
 
     trunks.castShadow = true;
     leaves.castShadow = true;
