@@ -8,36 +8,21 @@ import * as THREE from
 
 import { Input } from './Input.js';
 
+import { World } from './World.js';
+
 import { Player } from '../player/Player.js';
-
-import { createTerrain } from '../environment/Terrain.js';
-
-import { createForest } from '../environment/Forest.js';
 
 
 export class Game {
 
     constructor() {
 
-        // ==================================
-        // SECTION 02: INITIALISE SCENE
-        // ==================================
+        // Scene
 
         this.scene = new THREE.Scene();
 
-        this.scene.background = new THREE.Color(
-            0x91b6ad
-        );
 
-        this.scene.fog = new THREE.FogExp2(
-            0x91b6ad,
-            0.0035
-        );
-
-
-        // ==================================
-        // SECTION 03: CAMERA
-        // ==================================
+        // Camera
 
         this.camera = new THREE.PerspectiveCamera(
             75,
@@ -47,9 +32,7 @@ export class Game {
         );
 
 
-        // ==================================
-        // SECTION 04: RENDERER
-        // ==================================
+        // Renderer
 
         this.renderer = new THREE.WebGLRenderer({
             antialias: true
@@ -82,79 +65,26 @@ export class Game {
         );
 
 
-        // ==================================
-        // SECTION 05: LIGHTING
-        // ==================================
+        // World
 
-        const ambient = new THREE.HemisphereLight(
-            0xd9edff,
-            0x39452c,
-            1.8
-        );
-
-        this.scene.add(ambient);
+        this.world = new World(this.scene);
 
 
-        const sunlight = new THREE.DirectionalLight(
-            0xffedcc,
-            2.5
-        );
-
-        sunlight.position.set(
-            80,
-            100,
-            30
-        );
-
-        sunlight.castShadow = true;
-
-        sunlight.shadow.mapSize.set(
-            2048,
-            2048
-        );
-
-        sunlight.shadow.camera.left = -60;
-        sunlight.shadow.camera.right = 60;
-
-        sunlight.shadow.camera.top = 60;
-        sunlight.shadow.camera.bottom = -60;
-
-        sunlight.shadow.camera.near = 1;
-        sunlight.shadow.camera.far = 200;
-
-        this.scene.add(sunlight);
-
-
-        // ==================================
-        // SECTION 06: ENVIRONMENT
-        // ==================================
-
-        this.terrain = createTerrain(this.scene);
-
-        this.colliders = createForest(this.scene);
-
-
-        // ==================================
-        // SECTION 07: INPUT
-        // ==================================
+        // Input
 
         this.input = new Input();
 
 
-        // ==================================
-        // SECTION 08: PLAYER
-        // ==================================
+        // Player
 
         this.player = new Player(
             this.camera,
             this.input,
-            this.colliders
+            this.world.colliders
         );
 
 
-        // ==================================
-        // SECTION 09: GAME INTERFACE
-        // ==================================
+        // Interface
 
         this.overlay = document.getElementById('overlay');
 
@@ -181,15 +111,15 @@ export class Game {
                 );
 
                 this.startButton.textContent =
-                    playing ? 'ENTER WORLD' : 'RESUME / ENTER WORLD';
+                    playing
+                        ? 'ENTER WORLD'
+                        : 'RESUME / ENTER WORLD';
 
             }
         );
 
 
-        // ==================================
-        // SECTION 10: WINDOW RESIZING
-        // ==================================
+        // Window resizing
 
         window.addEventListener('resize', () => {
 
@@ -210,9 +140,7 @@ export class Game {
         });
 
 
-        // ==================================
-        // SECTION 11: GAME LOOP
-        // ==================================
+        // Game loop
 
         this.clock = new THREE.Clock();
 
@@ -220,10 +148,6 @@ export class Game {
 
     }
 
-
-    // ======================================
-    // SECTION 12: ANIMATION LOOP
-    // ======================================
 
     animate = () => {
 
