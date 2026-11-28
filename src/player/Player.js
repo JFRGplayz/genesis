@@ -85,7 +85,7 @@ export class Player {
         const right = new THREE.Vector3(
             Math.cos(this.yaw),
             0,
-            Math.sin(this.yaw)
+            -Math.sin(this.yaw)
         );
 
 
